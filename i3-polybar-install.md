@@ -91,7 +91,7 @@ sudo systemctl enable --now NetworkManager bluetooth
 
 | Paket | Används av |
 |---|---|
-| `python-i3ipc` | `i3/.config/i3/new_humbug_json.py` och `scripts/scripts/alternating_layouts.py` (autostartat) |
+| `python-i3ipc` | `i3/.config/i3/new_humbug.py` och `scripts/scripts/alternating_layouts.py` (autostartat) |
 
 ### Notifikationer
 
