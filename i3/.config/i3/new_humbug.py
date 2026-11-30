@@ -7,7 +7,13 @@ import re
 import subprocess
 import sys
 import uuid
+from enum import Enum
 from faker import Faker
+
+
+class AvailableFormats(str, Enum):
+    TS = "ts"
+    JSON = "json"
 
 
 def join_wrapped_json_strings(content: str) -> str:
@@ -63,7 +69,15 @@ def format_json(content: str) -> str:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Create a randomly named JSON scratch file in /tmp/jsons.")
+    parser = argparse.ArgumentParser(description="Create a randomly named scratch file in /tmp/humbug.")
+    parser.add_argument(
+        "--format",
+        type=AvailableFormats,
+        choices=list(AvailableFormats),
+        default=AvailableFormats.JSON,
+        metavar="{ts,json}",
+        help="File type of the scratch file (default: json).",
+    )
     parser.add_argument("--stdin", action="store_true", help="Use standard input as the file contents.")
     parser.add_argument(
         "--clipboard-fallback",
@@ -81,21 +95,25 @@ def main() -> None:
             text=True,
         ).stdout
 
-    content = format_json(content)
+    if args.format is AvailableFormats.JSON:
+        content = format_json(content)
+
+    target_dir = "/tmp/humbug"
+    os.makedirs(target_dir, exist_ok=True)
+
+    used = [int(m.group(1)) for f in os.listdir(target_dir) if (m := re.match(r"[a-z](\d+)-", f))]
+    number = max(used, default=0) + 1
 
     faker = Faker()
     phrase = faker.catch_phrase().lower()
-    slug = re.sub(r"[^a-z0-9]+", "-", phrase).strip("-") or "humbug"
-    name = f"{slug}-{uuid.uuid4().hex[:6]}.json"
-
-    target_dir = "/tmp/jsons"
-    os.makedirs(target_dir, exist_ok=True)
+    slug = re.sub(r"[^a-z0-9]+", "-", phrase).strip("-")
+    name = f"{args.format.value[0]}{number:02d}-humbug-{slug}.{args.format.value}"
 
     path = os.path.join(target_dir, name)
     with open(path, "x", encoding="utf-8") as fh:
         fh.write(content)
 
-    subprocess.run(["kitty", "nvim", path], check=False)
+    subprocess.run(["kitty", "--directory", target_dir, "nvim", name], check=False)
 
 
 if __name__ == "__main__":

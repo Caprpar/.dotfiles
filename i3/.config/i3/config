@@ -85,7 +85,8 @@ bindsym $mod+m exec kitty ~/.local/bin/scratch
 # bindsym $mod+x exec i3lock --nofork -i ~/wallpapers/cbonsai.png -k
 bindsym $mod+x exec i3lock --nofork -c 222030 --tiling
 # bindsym $mod+Ctrl+l exec rm ~/Documents/prunk.png && flameshot full --path ~/Documents/prunk.png && i3lock --nofork -i ~/Documents/prunk.png -k
-bindsym $mod+Ctrl+j exec --no-startup-id python3 /home/caspar/.dotfiles/i3/.config/i3/new_humbug_json.py
+bindsym $mod+Ctrl+j exec --no-startup-id mkdir -p /tmp/humbug && cd /tmp/humbug && python3 /home/caspar/.dotfiles/i3/.config/i3/new_humbug.py --format json
+bindsym $mod+Ctrl+t exec --no-startup-id mkdir -p /tmp/humbug && cd /tmp/humbug && python3 /home/caspar/.dotfiles/i3/.config/i3/new_humbug.py --format ts
 # bindsym $mod+Ctrl+l exec i3lock --nofork -i ~/wallpapers/fingerprint.png -k
 
 # Ctrl+Shift and the physical + key on the Swedish keyboard (Shift produces ?).
