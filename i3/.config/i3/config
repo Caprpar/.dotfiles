@@ -92,6 +92,9 @@ bindsym $mod+Ctrl+t exec --no-startup-id mkdir -p /tmp/humbug && cd /tmp/humbug 
 # Ctrl+Shift and the physical + key on the Swedish keyboard (Shift produces ?).
 bindsym $mod+s exec --no-startup-id /home/caspar/scripts/screenrec.sh
 bindsym section exec flameshot gui -c -s
+bindsym $mod+Shift+p exec --no-startup-id /home/caspar/scripts/database-switch.sh p
+bindsym $mod+Shift+f exec --no-startup-id /home/caspar/scripts/database-switch.sh f
+bindsym $mod+Shift+s exec --no-startup-id /home/caspar/scripts/database-switch.sh s
 bindsym $mod+y exec flameshot gui -c
 bindsym $mod+shift+y exec flameshot gui --path ~/screenshots
 bindsym $mod+u exec flameshot gui --pin
@@ -178,7 +181,7 @@ bindsym $mod+f fullscreen toggle
 
 # toggle tiling / floating
 bindsym $mod+Shift+space floating toggle
-bindsym $mod+Shift+s sticky toggle
+# (replaced by database switch) bindsym $mod+Shift+s sticky toggle
 # change focus between tiling / floating windows
 bindsym $mod+space focus mode_toggle
 
