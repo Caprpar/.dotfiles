@@ -22,7 +22,7 @@ servers=(
   'lx-api-server|npm run dev'
   'lx-booking|npm run dev:https'
   'lx-react-client|npm run dev:vite'
-  'lx-tenant-api|TENANTS='["pof"]' && npm run dev'
+  "lx-tenant-api|export TENANTS='[\"pof\"]' && npm run dev"
   'inventory-engine|npm start'
   'lx-pesos|npm run dev'
   'lx-import-service|npm start'
