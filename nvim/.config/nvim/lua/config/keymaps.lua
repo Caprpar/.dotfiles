@@ -15,6 +15,11 @@ vim.keymap.set("i", "<Esc>", "<Nop>", { silent = true, desc = "Disable Esc in in
 vim.keymap.set("n", "H", "[h", { remap = true, desc = "Previous git hunk" })
 vim.keymap.set("n", "L", "]h", { remap = true, desc = "Next git hunk" })
 
+--  Center page when d and u
+
+vim.keymap.set("n", "<C-d>", "<C-d>zz", { desc = "Half page down, center cursor" })
+vim.keymap.set("n", "<C-u>", "<C-u>zz", { desc = "Half page up, center cursor" })
+
 -- Navigate diagnostics with Left/Right
 vim.keymap.set("n", "<Left>", function()
   vim.diagnostic.jump({ count = -1, float = true })
